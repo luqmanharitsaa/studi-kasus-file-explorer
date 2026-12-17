@@ -77,6 +77,8 @@ class BST:
                 succ_parent = succ
                 succ = succ.left
 
+            node.key = succ.key
+            node.value = succ.value
             node = succ
             parent = succ_parent
 
