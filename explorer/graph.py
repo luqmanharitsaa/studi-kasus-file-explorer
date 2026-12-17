@@ -120,6 +120,7 @@ class Graph:
             action, v, depth = stack.pop()
 
             if action == "exit":
+                in_path[v] = False
                 continue
 
             if in_path[v]:
