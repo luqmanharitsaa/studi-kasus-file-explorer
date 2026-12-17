@@ -47,7 +47,10 @@ class CLI:
                     self.fs.cd(parent_path)
                     return action(item_name)
                 finally:
-                    self.fs.cwd = orig_cwd
+                    if self.fs.nodes[orig_cwd.id] is orig_cwd:
+                        self.fs.cwd = orig_cwd
+                    else:
+                        self.fs.cwd = self.fs.root
         return action(raw_path)
 
     def execute(self, line: str) -> list[str]:
